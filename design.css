@@ -1,0 +1,638 @@
+/* ============================================================
+   НОВЫЙ ДИЗАЙН (поверх style.css)
+   Цвета берутся только из переменных тем (--bg, --primary и т. д.),
+   поэтому цветовая гамма и меню настроек работают как раньше.
+   Чтобы вернуть старый вид, уберите подключение design.css из страниц.
+   ============================================================ */
+
+:root {
+  --radius: 16px;
+  --radius-sm: 10px;
+  --line: var(--bg-strong);
+  --wrap: 1180px;
+}
+
+body {
+  font-family: 'Inter', 'Manrope', system-ui, sans-serif;
+  font-size: calc(17px * var(--text-scale, 1));
+  line-height: 1.65;
+}
+
+h1, h2, h3 {
+  font-family: 'Manrope', 'Inter', system-ui, sans-serif;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+}
+
+/* кнопки: аккуратные прямоугольники со скруглением вместо «таблеток» */
+button,
+.btn {
+  border-radius: var(--radius-sm);
+  font-weight: 700;
+  letter-spacing: 0.01em;
+}
+
+button:hover,
+.btn:hover {
+  transform: translateY(-1px);
+}
+
+main {
+  padding: clamp(1.2rem, 4vw, 3rem);
+}
+
+/* ---------- Шапка (цвета прежние: тёмный градиент и белый текст) ---------- */
+header {
+  min-height: 72px;
+  padding: 0.7rem clamp(1rem, 4vw, 3rem);
+  gap: 1.1rem;
+  color: #fff;
+  background: linear-gradient(135deg, rgba(var(--ink-rgb), 0.93), rgba(var(--primary-rgb), 0.93));
+  box-shadow: 0 8px 28px -8px rgba(var(--ink-rgb), 0.45);
+  -webkit-backdrop-filter: blur(14px);
+  backdrop-filter: blur(14px);
+}
+
+header h1,
+header a {
+  color: #fff;
+}
+
+header .logo {
+  order: 0;
+  width: 46px;
+  height: 46px;
+  border-width: 2px;
+}
+
+header .brand {
+  order: 1;
+  white-space: nowrap;
+  font: 800 1.2rem 'Manrope', 'Inter', system-ui, sans-serif;
+  letter-spacing: -0.02em;
+  text-decoration: none;
+}
+
+header .nav {
+  order: 2;
+  flex-wrap: nowrap;
+  align-items: center;
+  gap: 0.2rem;
+}
+
+header .cart-link {
+  order: 3;
+}
+
+.nav a {
+  padding: 0.5em 0.7em;
+  font-size: 0.93rem;
+  font-weight: 600;
+  white-space: nowrap;
+  border-radius: var(--radius-sm);
+}
+
+.nav a:hover {
+  color: #fff;
+  background: rgba(255, 255, 255, 0.25);
+}
+
+.nav a[aria-current="page"] {
+  background: rgba(255, 255, 255, 0.3);
+  border-radius: var(--radius-sm);
+}
+
+.nav .nav-home {
+  border: 2px solid rgba(255, 255, 255, 0.6);
+}
+
+.nav .nav-home:hover {
+  border-color: #fff;
+}
+
+.nav .nav-home,
+.nav .nav-info {
+  padding: 0.4em 0.75em;
+  font: 600 0.9rem 'Inter', system-ui, sans-serif;
+  white-space: nowrap;
+  border-radius: var(--radius-sm);
+}
+
+.nav .nav-info {
+  color: #fff;
+  background: rgba(255, 255, 255, 0.18);
+  border: 2px solid rgba(255, 255, 255, 0.6);
+}
+
+.nav .nav-info:hover {
+  background: rgba(255, 255, 255, 0.3);
+  border-color: #fff;
+}
+
+.cart-link {
+  width: 44px;
+  height: 44px;
+  border-radius: 12px;
+}
+
+.settings-btn {
+  width: 44px;
+  height: 44px;
+  border-radius: 12px;
+}
+
+.settings-menu {
+  border-radius: var(--radius);
+}
+
+@media (max-width: 1240px) {
+  header {
+    flex-wrap: wrap;
+  }
+  header .cart-link {
+    margin-left: auto;
+  }
+  header .nav {
+    order: 5;
+    flex-wrap: wrap;
+    width: 100%;
+    margin-left: 0;
+  }
+}
+
+/* ---------- Баннер страницы (цвета прежние: тёмный градиент) ---------- */
+.page-hero {
+  max-width: var(--wrap);
+  margin: 0 auto 3rem;
+  padding: clamp(2rem, 6vw, 4.5rem) clamp(1.4rem, 5vw, 4rem);
+  text-align: left;
+  color: var(--on-dark);
+  border-radius: 24px;
+}
+
+.page-hero-badge {
+  font-size: 0.8rem;
+  letter-spacing: 0.18em;
+}
+
+.page-hero h1 {
+  margin: 1rem 0 0.9rem;
+  font-size: clamp(2.4rem, 6.5vw, 4.4rem);
+  line-height: 1.03;
+}
+
+.page-hero p {
+  max-width: 540px;
+  margin: 0;
+  font-size: 1.1rem;
+}
+
+/* ---------- Каталог ---------- */
+.gallery:has(figure[data-id]) {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+  gap: 1.5rem;
+  max-width: var(--wrap);
+  margin: 0 auto;
+}
+
+.gallery figure[data-id] {
+  width: auto;
+  padding: 10px 10px 14px;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 20px;
+  box-shadow: none;
+}
+
+.gallery figure[data-id]:hover {
+  transform: translateY(-5px);
+  border-color: var(--accent);
+  box-shadow: 0 18px 36px -18px rgba(var(--ink-rgb), 0.4);
+}
+
+.gallery figure[data-id] .hero-img {
+  border-radius: 12px;
+}
+
+.gallery figure[data-id] figcaption {
+  padding: 0.9rem 6px 0.4rem;
+  font: 700 1.02rem/1.35 'Inter', system-ui, sans-serif;
+  letter-spacing: 0;
+}
+
+.gallery figure[data-id] .card-price,
+.card-price {
+  font: 800 1.45rem/1.1 'Manrope', 'Inter', system-ui, sans-serif;
+  letter-spacing: -0.02em;
+}
+
+.gallery figure[data-id] .qty {
+  border-radius: 12px;
+}
+
+.gallery figure[data-id] .qty-btn {
+  border-radius: 9px;
+}
+
+.gallery figure[data-id] .actions button {
+  border-radius: var(--radius-sm);
+}
+
+/* ---------- Блоки «О сайте» и советы ---------- */
+.about {
+  max-width: var(--wrap);
+  border: 1px solid var(--line);
+  border-radius: 24px;
+  box-shadow: none;
+}
+
+.about-step {
+  text-align: left;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+}
+
+.about-num {
+  border-radius: 12px;
+}
+
+.care-tips {
+  max-width: var(--wrap);
+}
+
+.care-tips > h2,
+.about > h2 {
+  text-align: left;
+}
+
+.about-lead {
+  margin-left: 0;
+  text-align: left;
+}
+
+.tip {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 20px;
+  box-shadow: none;
+}
+
+.tip:hover {
+  transform: translateY(-4px);
+  border-color: var(--accent);
+  box-shadow: 0 18px 36px -18px rgba(var(--ink-rgb), 0.4);
+}
+
+.tip-icon {
+  border-radius: 14px;
+}
+
+.price-list li {
+  border-bottom: 1px solid var(--line);
+}
+
+/* ---------- Окна ---------- */
+.product-dialog {
+  border-radius: 24px;
+}
+
+.info-dialog {
+  border-top-width: 6px;
+  border-radius: 20px;
+}
+
+.pd-img,
+.product-dialog .hero-img {
+  border-radius: 14px;
+}
+
+/* ---------- Корзина и оформление ---------- */
+.cart-dark main {
+  max-width: var(--wrap);
+}
+
+.cart-item {
+  border-radius: var(--radius);
+  box-shadow: none;
+  border: 1px solid rgba(var(--cream-rgb), 0.12);
+}
+
+.cart-thumb {
+  border-radius: 12px;
+}
+
+.cart-summary,
+.cart-dark .checkout-total,
+.cart-dark .order-form,
+.cart-dark .order-done,
+.cart-dark .cart-empty {
+  border-radius: 20px;
+  box-shadow: none;
+  border: 1px solid rgba(var(--cream-rgb), 0.12);
+}
+
+.cart-checkout,
+.cart-dark .order-form button {
+  border-radius: 12px;
+  box-shadow: none;
+}
+
+.cart-dark .order-form input,
+.cart-dark .order-form select,
+.order-form input,
+.order-form select {
+  border-radius: var(--radius-sm);
+}
+
+.order-form {
+  border-radius: 20px;
+  box-shadow: none;
+  border: 1px solid var(--line);
+}
+
+/* ---------- Личный кабинет ---------- */
+.account-card {
+  border: 1px solid var(--line);
+  border-radius: 20px;
+  box-shadow: none;
+}
+
+.auth-tabs,
+.auth-form input {
+  border-radius: 12px;
+}
+
+.auth-tab {
+  border-radius: 9px;
+}
+
+/* ---------- Стартовая страница ---------- */
+.landing-title {
+  font-weight: 800;
+  letter-spacing: -0.04em;
+}
+
+.landing-badge {
+  border-radius: 8px;
+}
+
+.landing-cta,
+.landing-ghost {
+  border-radius: 12px;
+}
+
+.landing-photo {
+  border: none;
+  border-radius: 24px;
+  box-shadow: 18px 18px 0 0 rgba(var(--sand-rgb), 0.3), 0 30px 80px rgba(0, 0, 0, 0.4);
+}
+
+.landing-card {
+  border-radius: 14px;
+}
+
+/* ---------- Подвал ---------- */
+footer {
+  margin-top: 3rem;
+  padding: 2.5rem clamp(1rem, 4vw, 3rem);
+  color: var(--on-dark);
+  background: var(--dark-1);
+}
+
+footer:empty {
+  min-height: 80px;
+}
+
+.footer-inner {
+  display: grid;
+  grid-template-columns: 1.4fr 1fr 1fr;
+  gap: 2rem;
+  max-width: var(--wrap);
+  margin: 0 auto;
+}
+
+.footer-brand {
+  font: 800 1.3rem 'Manrope', 'Inter', system-ui, sans-serif;
+  color: var(--on-dark-strong);
+}
+
+.footer-inner p,
+.footer-inner small {
+  margin-top: 0.4rem;
+  font-size: 0.95rem;
+  color: var(--on-dark-muted);
+}
+
+.footer-inner h3 {
+  margin-bottom: 0.6rem;
+  font-size: 0.85rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--on-dark-muted);
+}
+
+.footer-inner ul {
+  list-style: none;
+}
+
+.footer-inner li {
+  margin-bottom: 0.3rem;
+}
+
+.footer-inner a {
+  font-weight: 600;
+  color: var(--on-dark);
+  text-decoration: none;
+}
+
+.footer-inner a:hover {
+  color: var(--gold);
+}
+
+.footer-copy {
+  grid-column: 1 / -1;
+  padding-top: 1.2rem;
+  border-top: 1px solid rgba(var(--cream-rgb), 0.15);
+}
+
+@media (max-width: 700px) {
+  .footer-inner {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* ---------- Кабинет администратора ---------- */
+.account.is-admin {
+  max-width: var(--wrap);
+}
+
+.period-tabs {
+  max-width: 360px;
+}
+
+.kpi-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+  gap: 1rem;
+  margin-bottom: 1.4rem;
+}
+
+.kpi {
+  padding: 1.2rem 1.3rem;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 18px;
+}
+
+.kpi span {
+  display: block;
+  font-size: 0.85rem;
+  opacity: 0.75;
+}
+
+.kpi b {
+  display: block;
+  margin-top: 0.3rem;
+  font: 800 1.5rem/1.2 'Manrope', 'Inter', system-ui, sans-serif;
+  color: var(--heading);
+}
+
+.kpi.is-warn b {
+  color: #c0392b;
+}
+
+.chart {
+  display: flex;
+  align-items: flex-end;
+  gap: 3px;
+  height: 180px;
+  padding-top: 0.5rem;
+}
+
+.bar {
+  flex: 1;
+  min-width: 2px;
+  min-height: 2px;
+  background: var(--primary);
+  border-radius: 4px 4px 0 0;
+}
+
+.bar:hover {
+  background: var(--accent);
+}
+
+.chart-axis {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 0.4rem;
+  margin-top: 0.5rem;
+  font-size: 0.85rem;
+  opacity: 0.75;
+}
+
+.admin-cols {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1.4rem;
+}
+
+.admin-cols .account-card {
+  margin-bottom: 1.4rem;
+}
+
+@media (max-width: 860px) {
+  .admin-cols {
+    grid-template-columns: 1fr;
+  }
+}
+
+.rank-row {
+  margin-bottom: 1rem;
+}
+
+.rank-top {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  font-weight: 700;
+  font-size: 0.95rem;
+}
+
+.rank-bar {
+  height: 8px;
+  margin-top: 0.35rem;
+  overflow: hidden;
+  background: var(--bg);
+  border-radius: 999px;
+}
+
+.rank-bar i {
+  display: block;
+  height: 100%;
+  background: var(--primary);
+  border-radius: 999px;
+}
+
+.table-scroll {
+  margin-top: 0.8rem;
+  overflow-x: auto;
+}
+
+.admin-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.95rem;
+}
+
+.admin-table th,
+.admin-table td {
+  padding: 0.6rem 0.7rem;
+  text-align: left;
+  border-bottom: 1px solid var(--line);
+}
+
+.admin-table th {
+  font-size: 0.78rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  opacity: 0.7;
+}
+
+.admin-table input {
+  width: 5.5rem;
+  padding: 0.35em 0.6em;
+  font: inherit;
+  color: var(--text);
+  background: var(--bg);
+  border: 2px solid var(--accent);
+  border-radius: 8px;
+}
+
+.stock-badge {
+  display: inline-block;
+  padding: 0.15em 0.75em;
+  font-size: 0.82rem;
+  font-weight: 700;
+  white-space: nowrap;
+  border-radius: 999px;
+}
+
+.stock-badge.ok {
+  color: var(--accent-text);
+  background: rgba(var(--primary-rgb), 0.18);
+}
+
+.stock-badge.low {
+  color: #b7791f;
+  background: rgba(230, 160, 30, 0.2);
+}
+
+.stock-badge.out {
+  color: #c0392b;
+  background: rgba(192, 57, 43, 0.18);
+}
+
+.period-tabs { max-width: 420px; }
+.period-tabs .auth-tab { white-space: nowrap; padding-left: 0.8em; padding-right: 0.8em; }

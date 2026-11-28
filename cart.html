@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Корзина магазина «Пушистая свинка».">
+  <link rel="icon" href="photos/logo.jpg" type="image/jpeg">
+  <script src="theme-init.js?v=1"></script>
+  <title>Ваша Корзина</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@500;600;700;800&family=Inter:wght@400;500;600;700&display=swap&subset=cyrillic" rel="stylesheet">
+  <link rel="stylesheet" href="style.css?v=22">
+  <link rel="stylesheet" href="design.css?v=5">
+</head>
+<body class="cart-page cart-dark">
+  <header id="site-header"></header>
+
+  <main>
+    <h1 class="page-title">Ваша корзина</h1>
+    <p id="cart-empty" class="cart-empty" hidden>В корзине пока пусто.</p>
+
+    <div class="cart-layout">
+      <div id="cart-list" class="cart-items"></div>
+
+      <aside id="cart-summary" class="cart-summary" hidden>
+        <h2>Ваш заказ</h2>
+        <dl>
+          <div class="cart-summary-row">
+            <dt>Товаров</dt>
+            <dd id="cart-count"></dd>
+          </div>
+          <div class="cart-summary-row cart-total-row">
+            <dt>Итого</dt>
+            <dd id="cart-total"></dd>
+          </div>
+        </dl>
+        <button type="button" id="cart-checkout" class="cart-checkout">Оформить заказ</button>
+      </aside>
+    </div>
+
+    <p class="back-link"><a class="btn" href="shop.html">← к морским свинкам</a></p>
+  </main>
+
+  <footer></footer>
+
+  <script src="script.js?v=14"></script>
+</body>
+</html>

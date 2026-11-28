@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Оформление заказа в магазине «Пушистая свинка».">
+  <link rel="icon" href="photos/logo.jpg" type="image/jpeg">
+  <script src="theme-init.js?v=1"></script>
+  <title>Оформить заказ</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@500;600;700;800&family=Inter:wght@400;500;600;700&display=swap&subset=cyrillic" rel="stylesheet">
+  <link rel="stylesheet" href="style.css?v=22">
+  <link rel="stylesheet" href="design.css?v=5">
+</head>
+<body class="cart-page cart-dark">
+  <header id="site-header"></header>
+
+  <main>
+    <h1 class="page-title">Оформить заказ</h1>
+    <p id="checkout-empty" class="cart-empty" hidden>Вы ещё ничего не выбрали.</p>
+    <div class="cart-layout checkout-layout">
+      <div id="checkout-list" class="cart-items"></div>
+
+      <div class="checkout-side">
+        <p id="checkout-total" class="checkout-total" hidden></p>
+
+        <form id="order-form" class="order-form" hidden>
+          <h2>Данные для доставки</h2>
+          <label>
+            <span>Адрес</span>
+            <input type="text" name="address" required autocomplete="street-address">
+          </label>
+          <label>
+            <span>ФИО</span>
+            <input type="text" name="fullname" required autocomplete="name">
+          </label>
+          <label>
+            <span>Способ оплаты</span>
+            <select name="payment" required>
+              <option value="" disabled selected>выберите способ</option>
+              <option value="card">банковской картой</option>
+              <option value="cash">наличными при получении</option>
+              <option value="transfer">банковский перевод</option>
+            </select>
+          </label>
+          <button type="submit">Подтвердить заказ</button>
+        </form>
+      </div>
+    </div>
+
+    <p id="order-done" class="order-done" hidden>Спасибо! Ваш заказ принят.</p>
+
+    <p class="back-link"><a class="btn" href="shop.html">← к морским свинкам</a></p>
+  </main>
+
+  <footer></footer>
+
+  <script src="script.js?v=14"></script>
+</body>
+</html>

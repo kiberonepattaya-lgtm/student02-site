@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Пушистая свинка — магазин морских свинок: породы, корма и всё для ухода за питомцем.">
+  <link rel="icon" href="photos/logo.jpg" type="image/jpeg">
+  <script src="theme-init.js?v=1"></script>
+  <title>Пушистая свинка — магазин морских свинок</title>
+  <script>
+    // Если на главную пришли по старой кнопке «Морские свинки» (из устаревшей
+    // копии страницы в кэше браузера), отправляем в каталог. Явные ссылки
+    // «На главную» помечены ?home и сюда не попадают.
+    (function () {
+      try {
+        if (new URL(location.href).searchParams.has('home')) return;
+        if (!document.referrer) return;
+        var ref = new URL(document.referrer);
+        if (ref.origin === location.origin && /\/(care|cart|checkout)\.html$/.test(ref.pathname)) {
+          location.replace('shop.html');
+        }
+      } catch (e) {}
+    })();
+  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@500;600;700;800&family=Inter:wght@400;500;600;700&display=swap&subset=cyrillic" rel="stylesheet">
+  <link rel="stylesheet" href="style.css?v=22">
+  <link rel="stylesheet" href="design.css?v=5">
+</head>
+<body class="welcome-page">
+  <div class="landing">
+    <div class="landing-top">
+      <span class="landing-brand">
+        <span class="logo landing-logo">
+          <img src="photos/logo.jpg" alt="Логотип: морская свинка">
+        </span>
+        Пушистая свинка
+      </span>
+    </div>
+
+    <main class="landing-hero">
+      <div class="landing-text">
+        <span class="landing-badge">Магазин морских свинок</span>
+        <h1 class="landing-title">Пушистая<br><em>свинка</em></h1>
+        <p class="landing-sub">Милые питомцы, корм, домики и всё для их уюта — в одном месте.</p>
+        <div class="landing-actions">
+          <a class="landing-cta" href="shop.html">Перейти к покупкам <span aria-hidden="true">→</span></a>
+          <a class="landing-ghost" href="care.html">Корма и уход</a>
+        </div>
+        <ul class="landing-facts">
+          <li><b>9</b> пород</li>
+          <li><b>Корма</b> и аксессуары</li>
+          <li><b>Заказ</b> онлайн</li>
+        </ul>
+      </div>
+
+      <div class="landing-visual">
+        <div class="landing-photo">
+          <img src="photos/white.jpg" alt="Белая морская свинка">
+        </div>
+        <div class="landing-card landing-card-a">🐹 Все породы<br><small>от 8 000 ₽</small></div>
+        <div class="landing-card landing-card-b">🌿 Сено, гранулы, лакомства</div>
+      </div>
+    </main>
+  </div>
+</body>
+</html>

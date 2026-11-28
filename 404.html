@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="robots" content="noindex">
+  <title>Страница не найдена — Пушистая свинка</title>
+  <style>
+    :root { --bg: #fbf7f2; --text: #3b2f2a; --muted: #7a6a60; --accent: #c8875a; --accent-text: #fff; }
+    @media (prefers-color-scheme: dark) {
+      :root { --bg: #1f1a17; --text: #f1e9e2; --muted: #b5a79c; --accent: #d9996b; --accent-text: #1f1a17; }
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0; min-height: 100vh; display: flex; align-items: center; justify-content: center;
+      padding: 24px 16px; background: var(--bg); color: var(--text);
+      font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; text-align: center;
+    }
+    .code { font-size: clamp(64px, 18vw, 120px); font-weight: 800; line-height: 1; margin: 0; color: var(--accent); }
+    h1 { font-size: 24px; margin: 16px 0 8px; }
+    p { color: var(--muted); margin: 0 0 24px; }
+    a.btn {
+      display: inline-block; padding: 12px 24px; border-radius: 999px;
+      background: var(--accent); color: var(--accent-text); text-decoration: none; font-weight: 600;
+    }
+  </style>
+</head>
+<body>
+  <main>
+    <p class="code">404</p>
+    <h1>Такой страницы нет</h1>
+    <p>Похоже, свинка спряталась в домик. Попробуйте начать с главной.</p>
+    <a class="btn" id="home" href="/">На главную</a>
+  </main>
+  <script>
+    // Этот файл GitHub Pages показывает по любому неверному адресу, поэтому
+    // относительные ссылки тут не работают. Для сайта вида
+    // имя.github.io/репозиторий/ ведём на главную внутри репозитория.
+    (function () {
+      var parts = location.pathname.split('/').filter(Boolean);
+      if (/\.github\.io$/i.test(location.hostname) && parts.length > 0) {
+        document.getElementById('home').href = '/' + parts[0] + '/index.html?home';
+      } else {
+        document.getElementById('home').href = '/index.html?home';
+      }
+    })();
+  </script>
+</body>
+</html>

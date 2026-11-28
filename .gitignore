@@ -1,0 +1,11 @@
+# Резервные копии и черновики — на GitHub не нужны
+BackUps/
+site_backup_before_themes/
+blank.html
+
+# Служебные файлы Windows и редакторов
+Thumbs.db
+desktop.ini
+.vscode/
+.idea/
+.claude/
